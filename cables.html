@@ -1,0 +1,1572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cables & Adapters - Mstore</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1428a0;
+            --accent: #00a5e5;
+            --light-bg: #f5f7fa;
+            --dark-text: #343a40;
+            --light-text: #6c757d;
+            --white: #ffffff;
+            --border-color: #ddd;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --success: #28a745;
+            --warning: #ff9800;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-bg);
+            color: var(--dark-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-text {
+            font-weight: 800;
+            color: var(--primary);
+            font-size: 1.8rem;
+        }
+        
+        .logo-text span {
+            color: var(--accent);
+        }
+        
+        .desktop-nav {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+        
+        .nav-links a {
+            color: var(--dark-text);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+            background-color: rgba(20, 40, 160, 0.05);
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .header-actions a {
+            color: var(--dark-text);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: 600;
+        }
+        
+        .search-bar {
+            flex: 1;
+            max-width: 400px;
+            position: relative;
+            margin: 0 20px;
+        }
+        
+        .search-bar input {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 30px;
+            font-size: 0.95rem;
+        }
+        
+        .search-bar button {
+            position: absolute;
+            right: 6px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--light-text);
+        }
+        
+        .menu-toggle {
+            display: none;
+            font-size: 1.4rem;
+            color: var(--primary);
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+        
+        /* MOBILE HEADER LAYOUT */
+        .mobile-header {
+            display: none;
+            align-items: center;
+            width: 100%;
+        }
+        
+        .mobile-logo {
+            font-weight: 800;
+            color: var(--primary);
+            font-size: 1.5rem;
+            white-space: nowrap;
+            margin-right: 15px;
+        }
+        
+        .mobile-search {
+            flex: 1;
+            position: relative;
+            margin-right: 15px;
+        }
+        
+        .mobile-search input {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 30px;
+            font-size: 0.9rem;
+        }
+        
+        .mobile-search button {
+            position: absolute;
+            right: 6px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--light-text);
+        }
+        
+        /* Updated SIDEBAR STYLES */
+        .sidebar {
+            position: fixed;
+            left: -320px;
+            top: 0;
+            width: 300px;
+            height: 100vh;
+            background-color: var(--white);
+            z-index: 1000;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+            transition: left 0.3s ease;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .sidebar.active {
+            left: 0;
+        }
+
+        .sidebar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .sidebar-header .logo-text {
+            font-size: 1.5rem;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: var(--dark-text);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .close-btn:hover {
+            background-color: #f0f0f0;
+            color: var(--primary);
+        }
+        
+        .sidebar-menu {
+            flex: 1;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .sidebar-item {
+            padding: 12px 15px;
+            border-radius: var(--border-radius);
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            text-align: left;
+            font-size: 1rem;
+            color: var(--dark-text);
+            text-decoration: none;
+        }
+        
+        .sidebar-item i:first-child {
+            margin-right: 12px;
+            color: var(--primary);
+            width: 20px;
+            text-align: center;
+        }
+        
+        .sidebar-item:hover {
+            background-color: rgba(20, 40, 160, 0.05);
+            color: var(--primary);
+        }
+
+        .sidebar-item.active {
+            background-color: rgba(20, 40, 160, 0.1);
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .dropdown-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            margin-left: 15px;
+            padding-left: 15px;
+            border-left: 2px solid var(--accent);
+        }
+        
+        .dropdown-content.active {
+            max-height: 400px;
+            margin-top: 8px;
+            margin-bottom: 8px;
+        }
+        
+        .dropdown-item {
+            padding: 10px 15px;
+            color: var(--dark-text);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+            border-radius: var(--border-radius);
+        }
+        
+        .dropdown-item i {
+            color: var(--primary);
+            width: 18px;
+            text-align: center;
+        }
+
+        .dropdown-item:hover {
+            background-color: rgba(20, 40, 160, 0.05);
+            color: var(--primary);
+            padding-left: 20px;
+        }
+
+        .sidebar-divider {
+            height: 1px;
+            background-color: var(--border-color);
+            margin: 15px 0;
+        }
+
+        .sidebar-section-title {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: var(--light-text);
+            margin-bottom: 8px;
+            padding-left: 15px;
+            letter-spacing: 1px;
+        }
+
+        .cart-count-sidebar {
+            background-color: var(--accent);
+            color: white;
+            border-radius: 50%;
+            padding: 2px 8px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .sidebar-footer {
+            padding: 20px;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            color: var(--light-text);
+            font-size: 0.85rem;
+        }
+        
+        /* OVERLAY */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            display: none;
+        }
+        
+        .overlay.active {
+            display: block;
+        }
+        
+        /* Category Page Specific Styles */
+        .page-header {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            margin: 30px 0;
+            text-align: center;
+            box-shadow: var(--box-shadow);
+        }
+        
+        .page-title {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .page-subtitle {
+            color: var(--light-text);
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin: 40px 0 25px;
+            color: var(--primary);
+            font-size: 1.8rem;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background-color: var(--accent);
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+        
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .product-card {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* UNIVERSAL IMAGE FIX */
+        .product-image {
+            height: 200px;
+            background-color: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 10px;
+        }
+
+        .product-image img {
+            width: auto;
+            height: auto;
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+        
+        .product-info {
+            padding: 15px;
+        }
+        
+        .product-title {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            color: var(--dark-text);
+        }
+        
+        .product-price {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+        
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 10px 18px;
+            border-radius: var(--border-radius);
+            border: none;
+            background-color: var(--primary);
+            color: var(--white);
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+        
+        .btn:hover {
+            background-color: #0f1d7a;
+            transform: translateY(-2px);
+        }
+        
+        .btn-accent {
+            background-color: var(--accent);
+        }
+        
+        .btn-accent:hover {
+            background-color: #0087c2;
+        }
+        
+        .btn-success {
+            background-color: var(--success);
+        }
+        
+        .btn-success:hover {
+            background-color: #218838;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #111;
+            color: #eee;
+            padding: 40px 0;
+            margin-top: 60px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section h3 {
+            color: var(--accent);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .footer-section p {
+            margin-bottom: 10px;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            color: #bbb;
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1001;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: var(--box-shadow);
+        }
+
+        /* Desktop Dropdown Menu */
+        .desktop-nav .dropdown {
+            position: relative;
+        }
+
+        .desktop-nav .dropdown-trigger {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .desktop-nav .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            box-shadow: var(--box-shadow);
+            border-radius: var(--border-radius);
+            padding: 10px 0;
+            min-width: 220px;
+            z-index: 1000;
+            display: none;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .desktop-nav .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+
+        .desktop-nav .dropdown-menu a {
+            display: block;
+            padding: 10px 20px;
+            color: var(--dark-text);
+            text-decoration: none;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .desktop-nav .dropdown-menu a:hover {
+            background-color: rgba(20, 40, 160, 0.05);
+            color: var(--primary);
+            padding-left: 25px;
+        }
+
+        .nav-links a.active {
+            color: var(--primary);
+            background-color: rgba(20, 40, 160, 0.05);
+        }
+
+        .cart-icon {
+            position: relative;
+        }
+
+        .cart-count {
+            background-color: var(--accent);
+            color: white;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 0.7rem;
+            position: absolute;
+            top: -8px;
+            right: -8px;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Form Styles */
+        .form-control {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            margin-top: 5px;
+            font-size: 1rem;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        @keyframes slideOut {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(100%); opacity: 0; }
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .desktop-nav {
+                display: none;
+            }
+            
+            .header-actions {
+                display: none;
+            }
+            
+            .search-bar {
+                display: none;
+            }
+            
+            .mobile-header {
+                display: flex;
+            }
+            
+            .logo {
+                display: none;
+            }
+            
+            .page-title {
+                font-size: 1.8rem;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+        }
+        
+        @media (min-width: 993px) {
+            .mobile-header {
+                display: none;
+            }
+            
+            .logo {
+                display: flex;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+            
+            .page-title {
+                font-size: 1.6rem;
+            }
+            
+            .mobile-search {
+                margin-right: 10px;
+            }
+            
+            .mobile-search input {
+                padding: 7px 10px;
+                font-size: 0.85rem;
+            }
+            
+            .mobile-logo {
+                font-size: 1.3rem;
+                margin-right: 10px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+            
+            .page-title {
+                font-size: 1.4rem;
+            }
+            
+            .mobile-logo {
+                font-size: 1.2rem;
+                margin-right: 8px;
+            }
+            
+            .mobile-search input {
+                padding: 6px 8px;
+                font-size: 0.8rem;
+            }
+            
+            .menu-toggle {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header (Updated with Dropdown) -->
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <!-- Desktop Logo -->
+                <div class="logo">
+                    <div class="logo-text"><span>M</span>store</div>
+                </div>
+                
+                <!-- Mobile Header Layout -->
+                <div class="mobile-header">
+                    <div class="mobile-logo"><span>M</span>store</div>
+                    
+                    <div class="mobile-search">
+                        <input type="text" id="mobile-search-input" placeholder="Search products...">
+                        <button id="mobile-search-btn"><i class="fas fa-search"></i></button>
+                    </div>
+                    
+                    <button class="menu-toggle" id="menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+                
+                <!-- Desktop Navigation with Dropdown -->
+                <nav class="desktop-nav">
+                    <ul class="nav-links">
+                        <li><a href="index.html">Home</a></li>
+                        
+                        <li class="dropdown">
+                            <a href="#" class="dropdown-trigger">Categories <i class="fas fa-chevron-down"></i></a>
+                            <div class="dropdown-menu">
+                                <a href="laptops.html">Laptops</a>
+                                <a href="toner.html">Toner & Cartridges</a>
+                                <a href="printers.html">Printers</a>
+                                <a href="electronics.html">Electronics</a>
+                                <a href="cables.html" class="active">Cables & Adapters</a>
+                                <a href="appliances.html">Home Appliances</a>
+                            </div>
+                        </li>
+                        
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+                
+                <!-- Desktop Search -->
+                <div class="search-bar">
+                    <input type="text" id="search-input" placeholder="Search products...">
+                    <button id="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+                
+                <!-- Desktop Actions -->
+                <div class="header-actions">
+                    <a href="#" onclick="showLoginModal()"><i class="fas fa-user"></i> Login</a>
+                    <a href="#" onclick="showCartModal()" class="cart-icon"><i class="fas fa-shopping-cart"></i> Cart <span class="cart-count">0</span></a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Updated Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-text"><span>M</span>store</div>
+            <button id="close-sidebar" class="close-btn">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="sidebar-menu">
+            <!-- Home -->
+            <a href="index.html" class="sidebar-item">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+            
+            <!-- Categories Dropdown -->
+            <div class="sidebar-dropdown">
+                <button class="sidebar-item dropdown-toggle" id="category-toggle">
+                    <div>
+                        <i class="fas fa-th"></i>
+                        <span>Categories</span>
+                    </div>
+                    <i class="fas fa-chevron-down" id="category-arrow"></i>
+                </button>
+                
+                <div class="dropdown-content" id="category-dropdown">
+                    <a href="laptops.html" class="dropdown-item">
+                        <i class="fas fa-laptop"></i> Laptops
+                    </a>
+                    <a href="toner.html" class="dropdown-item">
+                        <i class="fas fa-print"></i> Toner & Cartridges
+                    </a>
+                    <a href="printers.html" class="dropdown-item">
+                        <i class="fas fa-print"></i> Printers
+                    </a>
+                    <a href="electronics.html" class="dropdown-item">
+                        <i class="fas fa-mobile-alt"></i> Electronics
+                    </a>
+                    <a href="cables.html" class="dropdown-item active">
+                        <i class="fas fa-plug"></i> Cables & Adapters
+                    </a>
+                    <a href="appliances.html" class="dropdown-item">
+                        <i class="fas fa-home"></i> Home Appliances
+                    </a>
+                </div>
+            </div>
+            
+            <!-- About -->
+            <a href="#about" class="sidebar-item">
+                <i class="fas fa-info-circle"></i>
+                <span>About</span>
+            </a>
+            
+            <!-- Contact -->
+            <a href="#contact" class="sidebar-item">
+                <i class="fas fa-envelope"></i>
+                <span>Contact</span>
+            </a>
+            
+            <!-- Divider -->
+            <div class="sidebar-divider"></div>
+            
+            <!-- Account Section -->
+            <div class="sidebar-section-title">Account</div>
+            
+            <button class="sidebar-item" onclick="showLoginModal()">
+                <i class="fas fa-sign-in-alt"></i>
+                <span>Login</span>
+            </button>
+            
+            <button class="sidebar-item" onclick="showSignupModal()">
+                <i class="fas fa-user-plus"></i>
+                <span>Sign Up</span>
+            </button>
+            
+            <button class="sidebar-item" onclick="showCartModal()">
+                <div>
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Cart</span>
+                </div>
+                <span class="cart-count-sidebar">0</span>
+            </button>
+        </div>
+        
+        <!-- Sidebar Footer -->
+        <div class="sidebar-footer">
+            <p>© 2026 Mstore</p>
+        </div>
+    </div>
+    
+    <!-- Overlay -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Category Header -->
+        <div class="page-header">
+            <h1 class="page-title">Cables & Adapters</h1>
+            <p class="page-subtitle">High-quality cables, adapters, and connectors for all your devices. USB, HDMI, charging cables and more.</p>
+        </div>
+
+        <!-- Category Products - 7 PRODUCTS -->
+        <h2 class="section-title">Available Cables & Adapters</h2>
+        <div class="products-grid">
+            <!-- Product 1 - Micro USB Cable -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://rukminim2.flixcart.com/image/420/352/jtn9bww0/data-cable/micro-usb-cable/a/k/c/river-fox-3-meter-hi-speed-usb-type-a-male-to-b-male-printer-original-imafexcajcfbr3tz.jpeg?q=60&crop=false" alt="Micro USB Cable">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Micro USB Cable (3m)</h3>
+                    <div class="product-price">₹149</div>
+                    <button class="btn btn-success add-to-cart" data-product="501">Add to Cart</button>
+                </div>
+            </div>
+            
+            <!-- Product 2 - Mobile Cable Type-C -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://rukminim2.flixcart.com/image/420/352/xif0q/data-cable/usb-type-c-cable/p/n/g/20w-fast-charging-usb-a-to-usb-c-bestor-original-imahfsvqgy53g7ce.jpeg?q=60&crop=false" alt="Type-C Cable">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Type-C Fast Charging Cable</h3>
+                    <div class="product-price">₹199</div>
+                    <button class="btn btn-success add-to-cart" data-product="502">Add to Cart</button>
+                </div>
+            </div>
+            
+            <!-- Product 3 - Laptop Adapter Charger -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://rukminim2.flixcart.com/image/420/352/kbwjvrk0/data-cable/power-cord/d/t/m/dell-k257c-original-imafgw82ehjuz6ec.jpeg?q=60&crop=false" alt="Laptop Adapter Charger">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Dell Laptop Adapter Charger</h3>
+                    <div class="product-price">₹249</div>
+                    <button class="btn btn-success add-to-cart" data-product="503">Add to Cart</button>
+                </div>
+            </div>
+            
+            <!-- Product 4 - Power Bank -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://rukminim2.flixcart.com/image/420/352/xif0q/power-bank/0/b/4/10000-mah-black-10000-m-28-black-vymoj-original-imah7utzpn552vby.jpeg?q=60&crop=false" alt="Power Bank">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">10000mAh Power Bank</h3>
+                    <div class="product-price">₹599</div>
+                    <button class="btn btn-success add-to-cart" data-product="504">Add to Cart</button>
+                </div>
+            </div>
+            
+            <!-- Product 5 - Laptop Adapter (65W) -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://rukminim2.flixcart.com/image/420/352/xif0q/laptop-adapter/0/f/r/original-65w-20v-3-25a-standard-usb-type-c-ac-universal-adapter-original-imahkgftzshjsrr6.jpeg?q=60&crop=false" alt="Laptop Adapter">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">65W Universal Laptop Adapter</h3>
+                    <div class="product-price">₹1,499</div>
+                    <button class="btn btn-success add-to-cart" data-product="505">Add to Cart</button>
+                </div>
+            </div>
+            
+            <!-- Product 6 - 3 in 1 Cable -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://rukminim2.flixcart.com/image/420/352/xif0q/shopsy-data-cable/5/r/s/1-2-icall-cable03-unbreakable-3-in-1-charging-cable-micro-usb-original-imagwfnc5gsgebyz.jpeg?q=60&crop=false" alt="3 in 1 Cable">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">3 in 1 Charging Cable</h3>
+                    <div class="product-price">₹249</div>
+                    <button class="btn btn-success add-to-cart" data-product="506">Add to Cart</button>
+                </div>
+            </div>
+            
+            <!-- Product 7 - USB Type-C Cable -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="USB Type-C Cable">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">USB Type-C Cable</h3>
+                    <div class="product-price">₹199</div>
+                    <button class="btn btn-success add-to-cart" data-product="507">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Mstore</h3>
+                    <p>Your trusted destination for electronics, office supplies, home appliances, and more. Quality products at affordable prices.</p>
+                    <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+                    <p><i class="fas fa-envelope"></i> info@mstore.com</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <p><a href="index.html" style="color: #bbb; text-decoration: none;">Home</a></p>
+                    <p><a href="cables.html" style="color: #bbb; text-decoration: none;">Cables</a></p>
+                    <p><a href="#about" style="color: #bbb; text-decoration: none;">About Us</a></p>
+                    <p><a href="#contact" style="color: #bbb; text-decoration: none;">Contact Us</a></p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Our Policies</h3>
+                    <p>20 Days Easy Return</p>
+                    <p>Free Shipping on orders above ₹999</p>
+                    <p>Secure Payment</p>
+                    <p>Genuine Products Guarantee</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                &copy; 2026 Mstore. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3>Login to Mstore</h3>
+                <button onclick="closeModal('login-modal')" style="background: none; border: none; cursor: pointer; font-size: 1.2rem;">×</button>
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="login-email" class="form-control" placeholder="Enter your email">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="login-password" class="form-control" placeholder="Enter your password">
+            </div>
+            <button class="btn btn-primary" onclick="login()" style="width: 100%; margin-top: 15px;">Login</button>
+            <p style="text-align: center; margin-top: 15px;">Don't have an account? <a href="#" onclick="closeModal('login-modal'); showSignupModal();" style="color: var(--primary);">Sign up</a></p>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signup-modal" class="modal">
+        <div class="modal-content">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3>Create Account</h3>
+                <button onclick="closeModal('signup-modal')" style="background: none; border: none; cursor: pointer; font-size: 1.2rem;">×</button>
+            </div>
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="signup-name" class="form-control" placeholder="Enter your full name">
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="signup-email" class="form-control" placeholder="Enter your email">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="signup-password" class="form-control" placeholder="Create a password">
+            </div>
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel" id="signup-phone" class="form-control" placeholder="Enter your phone number">
+            </div>
+            <button class="btn btn-primary" onclick="signup()" style="width: 100%; margin-top: 15px;">Create Account</button>
+            <p style="text-align: center; margin-top: 15px;">Already have an account? <a href="#" onclick="closeModal('signup-modal'); showLoginModal();" style="color: var(--primary);">Login</a></p>
+        </div>
+    </div>
+
+    <!-- Cart Modal (Updated with UPI Payment) -->
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3>Your Shopping Cart</h3>
+                <button onclick="closeModal('cart-modal')" style="background: none; border: none; cursor: pointer; font-size: 1.2rem;">×</button>
+            </div>
+            <div id="cart-items">
+                <!-- Cart items will be loaded here -->
+                <div style="text-align: center; padding: 40px;">
+                    <i class="fas fa-shopping-cart" style="font-size: 3rem; color: var(--light-text); margin-bottom: 20px;"></i>
+                    <h3>Your cart is empty</h3>
+                    <p>Add some products to your cart to see them here</p>
+                </div>
+            </div>
+            <div id="cart-summary" style="margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border-color); display: none;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                    <span>Subtotal:</span>
+                    <span id="cart-subtotal">₹0</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-weight: bold; font-size: 1.2rem; margin-bottom: 20px; color: var(--primary);">
+                    <span>Total Amount:</span>
+                    <span id="cart-total">₹0</span>
+                </div>
+                
+                <!-- SINGLE PROCEED TO PAY BUTTON - Direct UPI payment -->
+                <button onclick="proceedToUPIPayment()" style="width: 100%; padding: 16px; background: linear-gradient(45deg, #1428a0, #00a5e5); color: white; border: none; border-radius: 12px; font-weight: 700; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; gap: 12px; cursor: pointer; box-shadow: 0 4px 12px rgba(20, 40, 160, 0.3); border: none;">
+                    <i class="fas fa-phone-alt" style="font-size: 1.2rem;"></i>
+                    Pay with UPI (Google Pay/PhonePe/Paytm)
+                </button>
+                
+                <p style="text-align: center; margin-top: 15px; font-size: 0.85rem; color: var(--light-text);">
+                    <i class="fas fa-shield-alt"></i> Secure UPI Payment • No extra charges
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Product Data for Cables (7 PRODUCTS)
+        const products = [
+            { id: 501, name: "Micro USB Cable (3m)", price: 149, image: "https://rukminim2.flixcart.com/image/420/352/jtn9bww0/data-cable/micro-usb-cable/a/k/c/river-fox-3-meter-hi-speed-usb-type-a-male-to-b-male-printer-original-imafexcajcfbr3tz.jpeg?q=60&crop=false" },
+            { id: 502, name: "Type-C Fast Charging Cable", price: 199, image: "https://rukminim2.flixcart.com/image/420/352/xif0q/data-cable/usb-type-c-cable/p/n/g/20w-fast-charging-usb-a-to-usb-c-bestor-original-imahfsvqgy53g7ce.jpeg?q=60&crop=false" },
+            { id: 503, name: "Dell Laptop Adapter Charger", price: 249, image: "https://rukminim2.flixcart.com/image/420/352/kbwjvrk0/data-cable/power-cord/d/t/m/dell-k257c-original-imafgw82ehjuz6ec.jpeg?q=60&crop=false" },
+            { id: 504, name: "10000mAh Power Bank", price: 599, image: "https://rukminim2.flixcart.com/image/420/352/xif0q/power-bank/0/b/4/10000-mah-black-10000-m-28-black-vymoj-original-imah7utzpn552vby.jpeg?q=60&crop=false" },
+            { id: 505, name: "65W Universal Laptop Adapter", price: 1499, image: "https://rukminim2.flixcart.com/image/420/352/xif0q/laptop-adapter/0/f/r/original-65w-20v-3-25a-standard-usb-type-c-ac-universal-adapter-original-imahkgftzshjsrr6.jpeg?q=60&crop=false" },
+            { id: 506, name: "3 in 1 Charging Cable", price: 249, image: "https://rukminim2.flixcart.com/image/420/352/xif0q/shopsy-data-cable/5/r/s/1-2-icall-cable03-unbreakable-3-in-1-charging-cable-micro-usb-original-imagwfnc5gsgebyz.jpeg?q=60&crop=false" },
+            { id: 507, name: "USB Type-C Cable", price: 199, image: "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" }
+        ];
+
+        // Cart Data
+        let cart = [];
+        let cartCount = 0;
+
+        // DOM Elements
+        const menuToggle = document.getElementById('menu-toggle');
+        const closeSidebar = document.getElementById('close-sidebar');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+        const categoryToggle = document.getElementById('category-toggle');
+        const categoryDropdown = document.getElementById('category-dropdown');
+        const categoryArrow = document.getElementById('category-arrow');
+        const searchBtn = document.getElementById('search-btn');
+        const searchInput = document.getElementById('search-input');
+        const mobileSearchBtn = document.getElementById('mobile-search-btn');
+        const mobileSearchInput = document.getElementById('mobile-search-input');
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log("Cables page loaded - initializing app");
+            initApp();
+            setupSidebar();
+        });
+
+        // Setup Sidebar functionality
+        function setupSidebar() {
+            if (menuToggle) {
+                menuToggle.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    sidebar.classList.add('active');
+                    overlay.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                });
+            }
+            
+            if (closeSidebar) {
+                closeSidebar.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    closeSidebarFunc();
+                });
+            }
+            
+            if (overlay) {
+                overlay.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    closeSidebarFunc();
+                });
+            }
+
+            if (categoryToggle) {
+                categoryToggle.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    categoryDropdown.classList.toggle('active');
+                    if (categoryArrow) {
+                        if (categoryDropdown.classList.contains('active')) {
+                            categoryArrow.classList.remove('fa-chevron-down');
+                            categoryArrow.classList.add('fa-chevron-up');
+                        } else {
+                            categoryArrow.classList.remove('fa-chevron-up');
+                            categoryArrow.classList.add('fa-chevron-down');
+                        }
+                    }
+                });
+            }
+        }
+
+        // Initialize Application
+        function initApp() {
+            console.log("Initializing cables page");
+            setupEventListeners();
+            
+            const savedCart = localStorage.getItem('mstore_cart');
+            if (savedCart) {
+                cart = JSON.parse(savedCart);
+                cartCount = cart.reduce((total, item) => total + item.quantity, 0);
+                updateCartCount();
+            }
+        }
+
+        // Setup Event Listeners
+        function setupEventListeners() {
+            console.log("Setting up event listeners");
+
+            const desktopDropdown = document.querySelector('.desktop-nav .dropdown');
+            const desktopDropdownMenu = document.querySelector('.desktop-nav .dropdown-menu');
+            
+            if (desktopDropdown && desktopDropdownMenu) {
+                desktopDropdown.addEventListener('mouseenter', () => {
+                    desktopDropdownMenu.style.display = 'block';
+                });
+                
+                desktopDropdown.addEventListener('mouseleave', () => {
+                    desktopDropdownMenu.style.display = 'none';
+                });
+            }
+
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('add-to-cart')) {
+                    e.preventDefault();
+                    const productId = e.target.getAttribute('data-product');
+                    addToCart(productId);
+                } else if (e.target.closest('.add-to-cart')) {
+                    e.preventDefault();
+                    const btn = e.target.closest('.add-to-cart');
+                    const productId = btn.getAttribute('data-product');
+                    addToCart(productId);
+                }
+            });
+
+            if (searchBtn) {
+                searchBtn.addEventListener('click', performSearch);
+            }
+            
+            if (searchInput) {
+                searchInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') performSearch();
+                });
+            }
+            
+            if (mobileSearchBtn) {
+                mobileSearchBtn.addEventListener('click', performMobileSearch);
+            }
+            
+            if (mobileSearchInput) {
+                mobileSearchInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') performMobileSearch();
+                });
+            }
+        }
+
+        function closeSidebarFunc() {
+            sidebar.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Cart Functions
+        function addToCart(productId) {
+            console.log("Adding to cart: " + productId);
+            const productIdNum = parseInt(productId);
+            const product = products.find(p => p.id === productIdNum);
+            
+            if (!product) {
+                console.error("Product not found: " + productId);
+                return;
+            }
+            
+            const existingItem = cart.find(item => item.id === productIdNum);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    image: product.image,
+                    quantity: 1
+                });
+            }
+            
+            cartCount++;
+            updateCartCount();
+            saveCartToStorage();
+            
+            showNotification(`${product.name} added to cart!`);
+        }
+
+        function updateCartCount() {
+            document.querySelectorAll('.cart-count, .cart-count-sidebar').forEach(element => {
+                element.textContent = cartCount;
+            });
+        }
+
+        function saveCartToStorage() {
+            localStorage.setItem('mstore_cart', JSON.stringify(cart));
+        }
+
+        // Updated loadCartModal - NO TAX, better images
+        function loadCartModal() {
+            const cartItems = document.getElementById('cart-items');
+            const cartSummary = document.getElementById('cart-summary');
+            
+            if (!cartItems || !cartSummary) return;
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div style="text-align: center; padding: 40px;">
+                        <i class="fas fa-shopping-cart" style="font-size: 3rem; color: var(--light-text); margin-bottom: 20px;"></i>
+                        <h3>Your cart is empty</h3>
+                        <p>Add some products to your cart to see them here</p>
+                    </div>
+                `;
+                cartSummary.style.display = 'none';
+                return;
+            }
+            
+            let cartHTML = '';
+            let subtotal = 0;
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                subtotal += itemTotal;
+                
+                cartHTML += `
+                    <div style="display: flex; align-items: center; padding: 15px 0; border-bottom: 1px solid var(--border-color);">
+                        <div style="width: 60px; height: 60px; border-radius: var(--border-radius); overflow: hidden; margin-right: 15px; background: #f8f9fa; display: flex; align-items: center; justify-content: center; padding: 5px;">
+                            <img src="${item.image}" alt="${item.name}" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain;">
+                        </div>
+                        <div style="flex: 1;">
+                            <h4 style="margin-bottom: 5px; font-size: 0.95rem;">${item.name}</h4>
+                            <div style="color: var(--primary); font-weight: bold;">₹${item.price.toLocaleString()}</div>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <button onclick="updateCartQuantity(${item.id}, -1)" style="width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--border-color); background-color: var(--white); cursor: pointer; font-weight: bold;">−</button>
+                            <span style="font-weight: bold; min-width: 20px; text-align: center;">${item.quantity}</span>
+                            <button onclick="updateCartQuantity(${item.id}, 1)" style="width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--border-color); background-color: var(--white); cursor: pointer; font-weight: bold;">+</button>
+                        </div>
+                        <div style="margin-left: 15px; font-weight: bold; min-width: 70px; text-align: right; color: var(--primary);">
+                            ₹${itemTotal.toLocaleString()}
+                        </div>
+                        <button onclick="removeFromCart(${item.id})" style="background: none; border: none; cursor: pointer; color: #dc3545; margin-left: 10px; font-size: 1.1rem;">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+            });
+            
+            cartItems.innerHTML = cartHTML;
+            document.getElementById('cart-subtotal').textContent = `₹${subtotal.toLocaleString()}`;
+            document.getElementById('cart-total').textContent = `₹${subtotal.toLocaleString()}`;
+            cartSummary.style.display = 'block';
+        }
+
+        function updateCartQuantity(productId, change) {
+            const item = cart.find(item => item.id === productId);
+            if (!item) return;
+            
+            item.quantity += change;
+            
+            if (item.quantity <= 0) {
+                removeFromCart(productId);
+            } else {
+                cartCount += change;
+                updateCartCount();
+                loadCartModal();
+                saveCartToStorage();
+            }
+        }
+
+        function removeFromCart(productId) {
+            const item = cart.find(item => item.id === productId);
+            if (!item) return;
+            
+            cartCount -= item.quantity;
+            cart = cart.filter(item => item.id !== productId);
+            
+            updateCartCount();
+            loadCartModal();
+            saveCartToStorage();
+        }
+
+        // UPI PAYMENT
+        const MERCHANT_UPI = "mustafavajihi78653@oksbi";
+        const MERCHANT_NAME = "Mstore";
+
+        function proceedToUPIPayment() {
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const productNames = cart.map(item => item.name).join(', ');
+            const note = `Payment for ${productNames.substring(0, 40)}...`;
+            
+            const upiLink = `upi://pay?pa=${MERCHANT_UPI}&pn=${encodeURIComponent(MERCHANT_NAME)}&am=${total}&cu=INR&tn=${encodeURIComponent(note)}`;
+            
+            window.location.href = upiLink;
+            
+            setTimeout(() => {
+                alert(`Please complete the payment of ₹${total.toLocaleString()} in your UPI app.`);
+            }, 500);
+        }
+
+        function checkout() {
+            proceedToUPIPayment();
+        }
+
+        // Modal Functions
+        function showLoginModal() {
+            closeSidebarFunc();
+            document.getElementById('login-modal').style.display = 'flex';
+        }
+
+        function showSignupModal() {
+            closeSidebarFunc();
+            document.getElementById('signup-modal').style.display = 'flex';
+        }
+
+        function showCartModal() {
+            closeSidebarFunc();
+            loadCartModal();
+            document.getElementById('cart-modal').style.display = 'flex';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        function login() {
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            if (email && password) {
+                alert('Login successful!');
+                closeModal('login-modal');
+            } else {
+                alert('Please fill in all fields');
+            }
+        }
+
+        function signup() {
+            const name = document.getElementById('signup-name').value;
+            const email = document.getElementById('signup-email').value;
+            const password = document.getElementById('signup-password').value;
+            
+            if (name && email && password) {
+                alert('Account created successfully!');
+                closeModal('signup-modal');
+            } else {
+                alert('Please fill in all required fields');
+            }
+        }
+
+        // Search Functions
+        function performSearch() {
+            const term = searchInput.value.trim().toLowerCase();
+            if (!term) return;
+            searchProducts(term);
+        }
+
+        function performMobileSearch() {
+            const term = mobileSearchInput.value.trim().toLowerCase();
+            if (!term) return;
+            searchProducts(term);
+        }
+
+        function searchProducts(term) {
+            const productTitles = document.querySelectorAll('.product-title');
+            let found = false;
+            
+            productTitles.forEach(title => {
+                if (title.textContent.toLowerCase().includes(term)) {
+                    title.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    const originalBg = title.parentElement.parentElement.style.backgroundColor;
+                    title.parentElement.parentElement.style.backgroundColor = '#fff8e1';
+                    
+                    setTimeout(() => {
+                        title.parentElement.parentElement.style.backgroundColor = originalBg;
+                    }, 2000);
+                    
+                    found = true;
+                }
+            });
+            
+            if (!found) {
+                alert('No products found for: ' + term);
+            }
+        }
+
+        // Notification
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background-color: var(--success);
+                color: white;
+                padding: 15px 20px;
+                border-radius: var(--border-radius);
+                box-shadow: var(--box-shadow);
+                z-index: 3000;
+                animation: slideIn 0.3s ease;
+            `;
+            
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        // Make functions global
+        window.updateCartQuantity = updateCartQuantity;
+        window.removeFromCart = removeFromCart;
+        window.toggleSidebar = function() { sidebar.classList.add('active'); overlay.classList.add('active'); };
+        window.closeSidebarFunc = closeSidebarFunc;
+        window.showLoginModal = showLoginModal;
+        window.showSignupModal = showSignupModal;
+        window.showCartModal = showCartModal;
+        window.closeModal = closeModal;
+        window.proceedToUPIPayment = proceedToUPIPayment;
+        window.checkout = checkout;
+        
+        console.log("Cables page initialization complete");
+    </script>
+</body>
+</html>
